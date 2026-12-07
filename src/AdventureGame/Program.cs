@@ -41,6 +41,11 @@ public class Program
 		storage.PlaceLever(lever);
 		Goblin goblin = new Goblin("Goblin", EAST);
 		workshop.PlaceGoblin(goblin);
+		Weapon weapon = new Weapon("Weapon", "A balanced sword suited to fighting a Goblin.");
+		Potion potion = new Potion("Potion", "A small vial of restorative medicine.");
+
+		storage.PlaceItem(weapon);
+		workshop.PlaceItem(potion);
 
 		Player player = new Player(entrance);
 
@@ -56,7 +61,7 @@ public class Program
 			new InteractCommand()
 		};
 
-		Console.WriteLine("Adventure Game — The Goblin Encounter");
+		Console.WriteLine("Adventure Game — Specialized Item Use");
 		Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
 			$"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, " +
 			$"{INTERACT} <object name>, {INVENTORY}, {QUIT}.");
@@ -112,7 +117,9 @@ public class Program
 			if (!HasLight(player))
 			{
 				bool safeRetreat = verb == GO && target == player.ReturnDirection;
-				bool safeLampReactivation = verb == USE && player.FindItem(target) is Lamp p_lamp && !p_lamp.IsOn;
+				bool safeLampReactivation = verb == USE &&
+					UseCommand.TryParseArguments(target, out string itemName, out string? targetName) &&
+					targetName is null && player.FindItem(itemName) is Lamp p_lamp && !p_lamp.IsOn;
 
 				if (!safeRetreat && !safeLampReactivation)
 				{
