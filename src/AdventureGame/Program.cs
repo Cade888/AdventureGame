@@ -15,6 +15,9 @@ public class Program
 		Room gallery = new Room("Gallery", "A long gallery lined with faded banners.");
 		Room archive = new Room("Archive", "An archive whose shelves hold dust-covered chronicles.", false);
 
+		Room antechamber = new Room("Antechamber", "A small chamber with a wooden bench.");
+		entrance.Connect(NORTH, antechamber);
+		entrance.AttachDoor(NORTH, new Door("Wooden Door"));
 		entrance.Connect(EAST, gallery);
 		gallery.Connect(NORTH, archive);
 		Room storage = new Room("Storage", "A small storeroom with stacked wooden crates.");

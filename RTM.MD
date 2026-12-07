@@ -1,6 +1,6 @@
 # AdventureGame Requirement Traceability Matrix
 
-The solution built with the .NET 10 SDK using a single MSBuild worker. The normal VSTest run timed out connecting to its test host in this environment. A temporary in-process harness ran all 98 included test cases successfully. The six console scenarios below were also executed as separate runs.
+The public GitHub repository was cloned on Windows. In that clone, restore and build succeeded, and the standard dotnet test command reported 98 passed and 0 failed. After adding Wooden Door, the updated source built locally, all 98 test cases passed in an in-process harness, and the door scenario passed in the game console. The six other console scenarios below were executed as separate runs.
 
 | Requirement ID | Status | Evidence | Notes |
 | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ The solution built with the .NET 10 SDK using a single MSBuild worker. The norma
 | AGB-FR-013 | Verified | `ItemUseTests`, winning run | Lamp, Potion, and Weapon have distinct effects. |
 | AGB-FR-014 | Verified | `DoorTests`, `TreasureChestTests` | Locked objects guard access. |
 | AGB-FR-015 | Verified | `DoorTests`, `TreasureChestTests` | Key compatibility uses instance identity. |
-| AGB-FR-016 | Verified | `IOpenable`, `OpenCommand`, winning run | OPEN works with doors and the chest. |
+| AGB-FR-016 | Verified | `IOpenable`, `OpenCommand`, winning run | OPEN works with locked doors, an unlocked door, and the chest. From Entrance, GO NORTH is blocked until OPEN WOODEN DOOR, then GO NORTH reaches Antechamber. |
 | AGB-FR-017 | Verified | `InteractableTests`, `LeverTests` | INTERACT activates the Lever. |
 | AGB-FR-018 | Verified | `Room.Goblins`, `GoblinTests`, winning run | Room owns and displays the Goblin. |
 | AGB-FR-019 | Verified | `GoblinTests`, fatal Goblin run | The Goblin guards the Workshop exit. |
@@ -38,5 +38,5 @@ The solution built with the .NET 10 SDK using a single MSBuild worker. The norma
 | AGB-NFR-002 | Verified | `GrueCommandTests`, console runs | Displays state transitions and command feedback. |
 | AGB-NFR-003 | Verified | `InputTests`, `CommandDispatchTests`, `GrueCommandTests` | Covers normalization, syntax, and unavailable targets. |
 | AGB-NFR-004 | Verified | Independent console runs | Victory, quit after chest opening, Grue defeat, Goblin defeat, dark retreat, and Lamp reactivation. |
-| AGB-NFR-005 | Partial | `AdventureGame.slnx`, README.MD, successful local build | GitHub clone and normal VSTest execution remain to be verified. |
+| AGB-NFR-005 | Partial | `AdventureGame.slnx`, README.MD, successful local build | The original public revision passed clone, restore, build, and standard dotnet test. Repeat the clone and launch sequence after publishing the Wooden Door update. |
 | AGB-NFR-006 | Verified | `GrueCommandTests`, `GoblinTests`, console runs | Narrative follows the action and encounter. |
